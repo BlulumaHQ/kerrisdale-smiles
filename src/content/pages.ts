@@ -697,3 +697,78 @@ export const CDCP_DETAILS = {
     },
   },
 };
+
+// Homepage hero slides 2+ (slide 1 uses META.home h1/intro). Facts restate the source site only.
+export type HeroCta = { label: string; page: PageKey; hash?: string } | { label: string; tel: true };
+export type HeroSlideCopy = { eyebrow: string; title: string[]; body: string; primary: HeroCta; secondary: HeroCta };
+
+export const HOME_HERO: Record<Lang, { title: string[]; areas: string; slides: HeroSlideCopy[] }> = {
+  en: {
+    title: ["Thoughtful Dental Care", "in the Heart of Kerrisdale."],
+    areas: "Four areas of care",
+    slides: [
+      {
+        eyebrow: "01 · On Balsam Street",
+        title: ["A calm, bright room", "in Kerrisdale."],
+        body: "Our office sits at 5763 Balsam St, in the heart of Kerrisdale, Vancouver.",
+        primary: { label: "About our clinic", page: "about" },
+        secondary: { label: "Call Our Clinic", tel: true },
+      },
+      {
+        eyebrow: "02 · Four dentists",
+        title: ["Four areas of dentistry,", "under one roof."],
+        body: "General, cosmetic, surgical and implant care, with time taken to explain every treatment option.",
+        primary: { label: "Explore Our Services", page: "home", hash: "services" },
+        secondary: { label: "Meet the team", page: "team" },
+      },
+      {
+        eyebrow: "03 · Every visit",
+        title: ["Sanitized between", "every patient."],
+        body: "Treatment rooms are cleaned between patients, instruments are sterilized, and disposables are used wherever possible.",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
+        secondary: { label: "Office policies", page: "about" },
+      },
+      {
+        eyebrow: "04 · Insurance & CDCP",
+        title: ["Most insurance plans", "and the CDCP accepted."],
+        body: "We can help check your coverage or submit a predetermination. Please bring your current coverage details.",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
+        secondary: { label: "Canada Dental Care Plan", page: "cdcp" },
+      },
+    ],
+  },
+  zh: {
+    title: ["用心呵護每一個笑容，", "從溫哥華 Kerrisdale 開始。"],
+    areas: "四大牙科範疇",
+    slides: [
+      {
+        eyebrow: "01 · 診所環境",
+        title: ["明亮安靜的", "候診空間"],
+        body: "診所位於溫哥華 Kerrisdale 核心地段 5763 Balsam St。",
+        primary: { label: "關於我們的診所", page: "about" },
+        secondary: { label: "致電診所", tel: true },
+      },
+      {
+        eyebrow: "02 · 四位牙醫",
+        title: ["四大牙科範疇，", "同一診所完成"],
+        body: "一般、美容、手術及植牙治療，並會詳細說明每一個治療選擇。",
+        primary: { label: "了解牙科服務", page: "home", hash: "services" },
+        secondary: { label: "認識團隊", page: "team" },
+      },
+      {
+        eyebrow: "03 · 每次看診",
+        title: ["每位患者之間，", "治療室徹底消毒"],
+        body: "器械經嚴格消毒處理，並盡可能使用一次性物料。",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
+        secondary: { label: "診所政策", page: "about" },
+      },
+      {
+        eyebrow: "04 · 保險及 CDCP",
+        title: ["接受大多數保險，", "及加拿大牙科護理計劃"],
+        body: "樂意協助確認保障或提交預估申請，請攜帶最新的保險資料。",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
+        secondary: { label: "加拿大牙科護理計劃", page: "cdcp" },
+      },
+    ],
+  },
+};

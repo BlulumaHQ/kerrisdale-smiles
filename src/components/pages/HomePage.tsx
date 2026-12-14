@@ -7,6 +7,7 @@ import { ContactSection, FaqList, SectionHeading, Testimonials } from "@/compone
 import { cn } from "@/lib/utils";
 import { DentalServiceFinder } from "@/components/site/DentalServiceFinder";
 import { FirstVisitJourney } from "@/components/site/FirstVisitJourney";
+import { HomeHero } from "@/components/site/HomeHero";
 
 const C = {
   en: {
@@ -95,33 +96,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-primary-deep">
-        <img
-          src="/images/clinic-reception-front-desk.webp"
-          alt={lang === "en" ? "Reception desk at Dr. Joyce Wu Dental Kerrisdale" : "Dr. Joyce Wu Dental Kerrisdale 診所接待處"}
-          width={1440}
-          height={1092}
-          fetchPriority="high"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
-        />
-        <div aria-hidden className="hero-overlay absolute inset-0 -z-10" />
-        <div className="container-page flex min-h-[560px] flex-col justify-center py-20 md:min-h-[640px] lg:min-h-[700px]">
-          <div className="fade-up max-w-2xl">
-            <p className="eyebrow eyebrow-dark">{c.heroEyebrow}</p>
-            <h1 className="mt-6 font-display text-[2.35rem] font-semibold leading-[1.08] text-on-dark sm:text-5xl lg:text-[4rem]">{m.h1}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-dark-muted">{m.intro}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link to={routeTo("contact", lang)} hash="inquiry" className={buttonStyles({ variant: "champagne", size: "lg" })}>
-                {ui.request}
-              </Link>
-              <Link to={routeTo("home", lang)} hash="services" className={buttonStyles({ variant: "ghostDark", size: "lg" })}>
-                {ui.explore}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero lang={lang} />
 
       {/* Intro */}
       <section className="py-20 md:py-28">

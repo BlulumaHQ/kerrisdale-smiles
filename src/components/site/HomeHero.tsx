@@ -8,7 +8,7 @@ import { CLINIC, routeTo, SERVICE_KEYS, UI, type Lang } from "@/content/site";
 
 // header = 44px utility bar + 76px main bar
 const HERO_H =
-  "h-[max(440px,min(560px,calc(100svh-240px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-210px)))]";
+  "h-[max(440px,min(560px,calc(100svh-240px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-184px)))]";
 
 const PAD = { paddingLeft: "max(1.25rem, calc((100vw - 1240px) / 2 + 1.25rem))" };
 
@@ -47,7 +47,7 @@ function Panel({ lang, s }: { lang: Lang; s: HeroSlideCopy }) {
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-primary-deep via-primary-deep/80 to-transparent md:inset-y-0 md:right-auto md:w-[54%] md:bg-none md:bg-primary-deep lg:w-[47%]" />
       <div aria-hidden className="absolute inset-y-0 left-[54%] hidden w-px bg-champagne/70 md:block lg:left-[47%]" />
       <div
-        className="relative flex h-full w-full flex-col justify-end gap-5 pb-20 pr-5 md:w-[54%] md:justify-center md:pb-0 md:pr-10 lg:w-[47%] lg:pr-14"
+        className="relative flex h-full w-full flex-col justify-end gap-5 pb-20 pr-5 md:w-[54%] md:justify-center md:pb-14 md:pr-10 lg:w-[47%] lg:pr-14"
         style={PAD}
       >
         <p data-hero-in className="eyebrow eyebrow-dark">{s.eyebrow}</p>

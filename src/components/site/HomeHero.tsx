@@ -28,8 +28,8 @@ function Title({ lines, main }: { lines: string[]; main?: boolean | undefined })
       data-hero-title
       className={
         main
-          ? "font-display text-[clamp(1.9rem,3.5vw,3.35rem)] font-semibold leading-[1.06] text-on-dark"
-          : "font-display text-[clamp(1.75rem,3.1vw,2.9rem)] font-semibold leading-[1.08] text-on-dark"
+          ? "font-display text-[clamp(1.85rem,3vw,2.9rem)] font-semibold leading-[1.06] text-on-dark"
+          : "font-display text-[clamp(1.75rem,2.85vw,2.75rem)] font-semibold leading-[1.08] text-on-dark"
       }
     >
       {lines.map((l) => (

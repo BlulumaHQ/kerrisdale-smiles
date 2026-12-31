@@ -13,6 +13,8 @@ export type HeroSlide = {
   kind: "designed" | "photo";
   src?: string;
   alt?: string;
+  photoPos?: string; // object-position classes; keep faces clear of the text
+  photoArea?: string; // classes for the box the photo fills (default: whole hero)
   reveal: Reveal;
   textFx: TextFx;
   canvas?: Canvas;
@@ -119,7 +121,7 @@ function DesignedBg({ mode, color, bg, active }: { mode: Canvas; color: string; 
 /* ---------- photo layer, split into strips for shutter/slice reveals ---------- */
 function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; dir: "v" | "h" }) {
   if (strips <= 1)
-    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" />;
+    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className={`absolute inset-0 h-full w-full object-cover ${slide.photoPos ?? "object-[65%_center]"}`} />;
   return (
     <div className="absolute inset-0">
       {Array.from({ length: strips }).map((_, i) => (
@@ -137,7 +139,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
             data-photo
             src={slide.src}
             alt={i === 0 ? (slide.alt ?? "") : ""}
-            className="absolute max-w-none object-cover object-[65%_center]"
+            className={`absolute max-w-none object-cover ${slide.photoPos ?? "object-[65%_center]"}`}
             style={
               dir === "v"
                 ? { width: `${strips * 100}%`, height: "100%", left: `${-i * 100}%`, top: 0 }
@@ -246,7 +248,9 @@ export function HeroStage({
             <DesignedBg mode={s.canvas ?? "none"} color={canvasColor} bg={designedBg} active={i === cur} />
           ) : (
             <>
-              <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
+              <div className={`absolute overflow-hidden ${s.photoArea ?? "inset-0"}`}>
+                <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
+              </div>
               <div className="pointer-events-none absolute inset-0" style={{ background: overlay }} />
             </>
           )}

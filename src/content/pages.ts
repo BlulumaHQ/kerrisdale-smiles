@@ -66,7 +66,7 @@ export const META: Record<PageKey, Record<Lang, Meta>> = {
       title: "Dr. Joyce Wu Dental Kerrisdale | Dentist on Balsam St, Vancouver",
       description:
         "General, cosmetic, surgical and implant dentistry at Dr. Joyce Wu Dental Kerrisdale, 5763 Balsam St, Vancouver. Call +1 604-263-1878 to arrange your visit.",
-      h1: "Thoughtful Dental Care in the Heart of Kerrisdale.",
+      h1: "A Kerrisdale dentist with time to explain.",
       intro:
         "Discover general, cosmetic, surgical, and implant dentistry at Dr. Joyce Wu Dental Kerrisdale in Vancouver. Explore our services and contact our team to arrange your visit.",
     },
@@ -74,7 +74,7 @@ export const META: Record<PageKey, Record<Lang, Meta>> = {
       title: "Dr. Joyce Wu Dental Kerrisdale｜溫哥華 Kerrisdale 牙科診所",
       description:
         "Dr. Joyce Wu Dental Kerrisdale 位於溫哥華 5763 Balsam St，提供一般牙科、美容牙科、牙科手術及植牙服務。歡迎致電 604-263-1878 安排看診。",
-      h1: "用心呵護每一個笑容，從溫哥華 Kerrisdale 開始。",
+      h1: "Kerrisdale 牙醫，先說清楚，再治療",
       intro:
         "Dr. Joyce Wu Dental Kerrisdale 提供一般牙科、美容牙科、牙科手術及植牙服務。了解我們的診所與治療項目，歡迎聯絡團隊安排看診。",
     },
@@ -698,74 +698,56 @@ export const CDCP_DETAILS = {
   },
 };
 
-// Homepage hero slides 2+ (slide 1 uses META.home h1/intro). Facts restate the source site only.
+// Homepage hero: three photo slides. Slide 1 title = META.home h1. Facts restate the source site only.
 export type HeroCta = { label: string; page: PageKey; hash?: string } | { label: string; tel: true };
 export type HeroSlideCopy = { eyebrow: string; title: string[]; body: string; primary: HeroCta; secondary: HeroCta };
 
-export const HOME_HERO: Record<Lang, { title: string[]; areas: string; slides: HeroSlideCopy[] }> = {
+export const HOME_HERO: Record<Lang, { slides: HeroSlideCopy[] }> = {
   en: {
-    title: ["Thoughtful Dental Care", "in the Heart of Kerrisdale."],
-    areas: "Four areas of care",
     slides: [
       {
-        eyebrow: "01 · On Balsam Street",
-        title: ["A calm, bright room", "in Kerrisdale."],
-        body: "Our office sits at 5763 Balsam St, in the heart of Kerrisdale, Vancouver.",
-        primary: { label: "About our clinic", page: "about" },
+        eyebrow: "Dentist · Kerrisdale, Vancouver",
+        title: ["A Kerrisdale dentist", "with time to explain."],
+        body: "Four dentists at 5763 Balsam St. You will understand your options before you decide on treatment.",
+        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
         secondary: { label: "Call Our Clinic", tel: true },
       },
       {
-        eyebrow: "02 · Four dentists",
-        title: ["Four areas of dentistry,", "under one roof."],
-        body: "General, cosmetic, surgical and implant care, with time taken to explain every treatment option.",
+        eyebrow: "Four areas of care",
+        title: ["Cleanings to implants,", "all in one office."],
+        body: "General, cosmetic, surgical and implant dentistry, all at our Balsam Street clinic.",
         primary: { label: "Explore Our Services", page: "home", hash: "services" },
         secondary: { label: "Meet the team", page: "team" },
       },
       {
-        eyebrow: "03 · Every visit",
-        title: ["Sanitized between", "every patient."],
-        body: "Treatment rooms are cleaned between patients, instruments are sterilized, and disposables are used wherever possible.",
-        primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
-        secondary: { label: "Office policies", page: "about" },
-      },
-      {
-        eyebrow: "04 · Insurance & CDCP",
-        title: ["Most insurance plans", "and the CDCP accepted."],
-        body: "We can help check your coverage or submit a predetermination. Please bring your current coverage details.",
+        eyebrow: "Saturdays & insurance",
+        title: ["Open Saturdays.", "CDCP accepted."],
+        body: "Saturday hours are 9 am – 5 pm. We accept most insurance plans and can help check your coverage.",
         primary: { label: "Request an Appointment", page: "contact", hash: "inquiry" },
         secondary: { label: "Canada Dental Care Plan", page: "cdcp" },
       },
     ],
   },
   zh: {
-    title: ["用心呵護每一個笑容，", "從溫哥華 Kerrisdale 開始。"],
-    areas: "四大牙科範疇",
     slides: [
       {
-        eyebrow: "01 · 診所環境",
-        title: ["明亮安靜的", "候診空間"],
-        body: "診所位於溫哥華 Kerrisdale 核心地段 5763 Balsam St。",
-        primary: { label: "關於我們的診所", page: "about" },
+        eyebrow: "牙科診所 · 溫哥華 Kerrisdale",
+        title: ["Kerrisdale 牙醫，", "先說清楚，再治療"],
+        body: "四位牙醫，在 5763 Balsam St 為您看診。先了解每一個選擇，再決定治療。",
+        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
         secondary: { label: "致電診所", tel: true },
       },
       {
-        eyebrow: "02 · 四位牙醫",
-        title: ["四大牙科範疇，", "同一診所完成"],
-        body: "一般、美容、手術及植牙治療，並會詳細說明每一個治療選擇。",
+        eyebrow: "四大牙科範疇",
+        title: ["從洗牙到植牙，", "同一診所完成"],
+        body: "一般、美容、手術及植牙治療，都在 Balsam Street 診所進行。",
         primary: { label: "了解牙科服務", page: "home", hash: "services" },
         secondary: { label: "認識團隊", page: "team" },
       },
       {
-        eyebrow: "03 · 每次看診",
-        title: ["每位患者之間，", "治療室徹底消毒"],
-        body: "器械經嚴格消毒處理，並盡可能使用一次性物料。",
-        primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
-        secondary: { label: "診所政策", page: "about" },
-      },
-      {
-        eyebrow: "04 · 保險及 CDCP",
-        title: ["接受大多數保險，", "及加拿大牙科護理計劃"],
-        body: "樂意協助確認保障或提交預估申請，請攜帶最新的保險資料。",
+        eyebrow: "星期六看診及保險",
+        title: ["星期六照常看診，", "接受 CDCP 計劃"],
+        body: "星期六上午9時至下午5時營業。接受大多數保險，並可協助確認保障。",
         primary: { label: "預約諮詢", page: "contact", hash: "inquiry" },
         secondary: { label: "加拿大牙科護理計劃", page: "cdcp" },
       },
